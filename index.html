@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedSafe | Drug Interaction Checker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Animated Elements -->
+    <div class="background">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+        <div class="circle circle-4"></div>
+        <div class="molecule">
+            <div class="atom"></div>
+            <div class="atom"></div>
+            <div class="atom"></div>
+            <div class="bond"></div>
+            <div class="bond"></div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Role Selection Screen -->
+        <section id="role-screen" class="screen active">
+            <div class="logo">
+                <i class="fas fa-prescription-bottle-alt"></i>
+                <h1>Med<span>Safe</span></h1>
+                <p class="tagline">A project by Rajesh vishwakarma</p>
+            </div>
+            
+            <div class="role-selection">
+                <h2>Role</h2>
+                <p class="subtitle">Choose your profile to customize the experience</p>
+                
+                <div class="roles">
+                    <div class="role-card" data-role="physician">
+                        <div class="role-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3>Physician</h3>
+                        <p>Prescribe with confidence using clinical decision support</p>
+                        <div class="pulse"></div>
+                    </div>
+                    
+                    <div class="role-card" data-role="pharmacist">
+                        <div class="role-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <h3>Pharmacist</h3>
+                        <p>Verify prescriptions and counsel patients effectively</p>
+                        <div class="pulse"></div>
+                    </div>
+                    
+                    <div class="role-card" data-role="patient">
+                        <div class="role-icon">
+                            <i class="fas fa-user-injured"></i>
+                        </div>
+                        <h3>Patient / Caregiver</h3>
+                        <p>Check your medications for safety at home</p>
+                        <div class="pulse"></div>
+                    </div>
+                </div>
+                
+                <p class="demo-note">Demo Version - For Academic Presentation Only</p>
+            </div>
+        </section>
+
+        <!-- Drug Input Screen -->
+        <section id="drug-screen" class="screen">
+            <div class="header">
+                <button id="back-to-roles" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Change Role
+                </button>
+                <div class="welcome">
+                    <h2>Welcome, <span id="role-name">Physician</span></h2>
+                    <p>Enter up to 5 medications to check for interactions</p>
+                </div>
+            </div>
+            
+            <div class="drug-input-container">
+                <div class="input-header">
+                    <h3><i class="fas fa-search"></i> Drug Interaction Checker</h3>
+                    <p class="info-text">Enter generic or brand names. We'll check for potential interactions.</p>
+                </div>
+                
+                <div class="drug-inputs">
+                    <div class="input-group">
+                        <label for="drug1"><i class="fas fa-capsules"></i> Drug 1 (Required)</label>
+                        <input type="text" id="drug1" placeholder="e.g., Warfarin, Metformin, Atorvastatin">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="drug2"><i class="fas fa-capsules"></i> Drug 2 (Required)</label>
+                        <input type="text" id="drug2" placeholder="e.g., Aspirin, Ibuprofen, Lisinopril">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="drug3"><i class="fas fa-capsules"></i> Drug 3 (Optional)</label>
+                        <input type="text" id="drug3" placeholder="e.g., Omeprazole, Simvastatin">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="drug4"><i class="fas fa-capsules"></i> Drug 4 (Optional)</label>
+                        <input type="text" id="drug4" placeholder="e.g., Amlodipine, Levothyroxine">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="drug5"><i class="fas fa-capsules"></i> Drug 5 (Optional)</label>
+                        <input type="text" id="drug5" placeholder="e.g., Sertraline, Metoprolol">
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="check-interaction" class="btn-primary">
+                        <i class="fas fa-shield-alt"></i> Check Interaction
+                    </button>
+                    <button id="clear-fields" class="btn-secondary">
+                        <i class="fas fa-redo"></i> Clear All
+                    </button>
+                </div>
+                
+                <div class="demo-drugs">
+                    <p class="demo-title">Try these drug combinations for demo:</p>
+                    <div class="demo-buttons">
+                        <button class="demo-btn" data-drugs="Warfarin, Aspirin">Warfarin + Aspirin</button>
+                        <button class="demo-btn" data-drugs="Simvastatin, Amlodipine">Simvastatin + Amlodipine</button>
+                        <button class="demo-btn" data-drugs="Metformin, Lisinopril">Metformin + Lisinopril</button>
+                        <button class="demo-btn" data-drugs="Sertraline, Ibuprofen">Sertraline + Ibuprofen</button>
+                        <button class="demo-btn" data-drugs="Digoxin, Verapamil">Digoxin + Verapamil</button>
+                        <button class="demo-btn" data-drugs="Atorvastatin, Omeprazole">Atorvastatin + Omeprazole</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="result-screen" class="screen">
+            <div class="header">
+                <button id="back-to-input" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Check Another
+                </button>
+                <div class="welcome">
+                    <h2>Interaction Results</h2>
+                    <p>Analysis of the drug combination</p>
+                </div>
+            </div>
+            
+            <div class="results-container">
+                <div class="drugs-summary">
+                    <h3><i class="fas fa-pills"></i> Drugs Analyzed</h3>
+                    <div class="drug-tags" id="drug-tags">
+                        <!-- Drug tags will appear here -->
+                    </div>
+                </div>
+                
+                <div class="results-card">
+                    <div class="result-header">
+                        <div class="severity-indicator" id="severity-indicator">
+                            <i class="fas fa-check-circle"></i>
+                            <span>No Interaction</span>
+                        </div>
+                        <div class="result-icon" id="result-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="result-body">
+                        <h3 id="result-title">No Significant Interaction Found</h3>
+                        <p id="result-description">Based on our analysis, these medications can be taken together without significant risk of adverse interaction.</p>
+                        
+                        <div class="detailed-info">
+                            <div class="info-section">
+                                <h4><i class="fas fa-exclamation-triangle"></i> Clinical Significance</h4>
+                                <p id="clinical-significance">Minimal risk - Routine monitoring recommended as per standard care.</p>
+                            </div>
+                            
+                            <div class="info-section">
+                                <h4><i class="fas fa-brain"></i> Mechanism</h4>
+                                <p id="mechanism">No known pharmacokinetic or pharmacodynamic interactions at therapeutic doses.</p>
+                            </div>
+                            
+                            <div class="info-section">
+                                <h4><i class="fas fa-user-md"></i> Recommendations</h4>
+                                <ul id="recommendations">
+                                    <li>Continue medications as prescribed</li>
+                                    <li>Monitor for any unusual symptoms</li>
+                                    <li>Inform your doctor of all medications you're taking</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Toxicology Button -->
+                        <button id="view-toxicology" class="toxicology-btn">
+                            <i class="fas fa-skull-crossbones"></i> View Toxicology Profile (Physician)
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="action-buttons result-actions">
+                    <button id="new-check" class="btn-primary">
+                        <i class="fas fa-redo"></i> New Interaction Check
+                    </button>
+                    <button id="print-results" class="btn-secondary">
+                        <i class="fas fa-print"></i> Print Results
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Toxicology Section for Physicians -->
+        <section id="toxicology-section" class="screen">
+            <div class="header">
+                <button id="back-to-results" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Results
+                </button>
+                <div class="welcome">
+                    <h2><i class="fas fa-skull-crossbones"></i> Toxicology Profile</h2>
+                    <p>Detailed toxicological information for physicians</p>
+                </div>
+            </div>
+            
+            <div class="toxicology-container">
+                <div class="toxicology-intro">
+                    <div class="toxicology-alert">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>Clinical Toxicology Reference</h3>
+                        <p>Essential information on overdose management, adverse effects, and toxic mechanisms</p>
+                    </div>
+                </div>
+                
+                <div class="toxicology-grid">
+                    <!-- Warfarin Toxicology -->
+                    <div class="toxicology-card" data-drug="warfarin">
+                        <div class="tox-header">
+                            <h3><i class="fas fa-tint"></i> WARFARIN</h3>
+                            <span class="tox-class">Anticoagulant (Vitamin K antagonist)</span>
+                        </div>
+                        <div class="tox-body">
+                            <div class="tox-section">
+                                <h4><i class="fas fa-exclamation-circle"></i> Toxic Effects</h4>
+                                <ul>
+                                    <li><strong>Bleeding:</strong> Intracranial, GI, retroperitoneal hemorrhage</li>
+                                    <li><strong>Skin necrosis:</strong> Rare, occurs 3-10 days after initiation</li>
+                                    <li><strong>Purple toe syndrome:</strong> Cholesterol microembolization</li>
+                                    <li><strong>Teratogenicity:</strong> Contraindicated in pregnancy (warfarin embryopathy)</li>
+                                </ul>
+                            </div>
+                            <div class="tox-section">
+                                <h4><i class="fas fa-flask"></i> Mechanism of Toxicity</h4>
+                                <p>Inhibition of vitamin K epoxide reductase → depletion of active vitamin K → impaired synthesis of clotting factors II, VII, IX, X, proteins C & S. Therapeutic index narrow (INR 2-3).</p>
+                            </div>
+                            <div class="tox-section">
+                                <h4><i class="fas fa-stethoscope"></i> Overdose Management</h4>
+                                <ul>
+                                    <li><strong>No active bleeding, INR > therapeutic:</strong> Hold warfarin, vitamin K 1-2.5mg PO</li>
+                                    <li><strong>Active minor bleeding:</strong> Vitamin K 2.5-5mg IV/PO, consider FFP</li>
+                                    <li><strong>Life-threatening bleeding:</strong> 4-factor PCC (preferred) or FFP, vitamin K 10mg IV</li>
+                                    <li><strong>Monitoring:</strong> INR q4-6h until stable</li>
+                                </ul>
+                            </div>
+                            <div class="tox-section">
+                                <h4><i class="fas fa-pills"></i> Antidote</h4>
+                                <p><strong>Vitamin K (phytonadione):</strong> IV (risk of anaphylaxis) or PO (preferred). Effects in 6-12h.</p>
+                                <p><strong>4-factor PCC (Kcentra):</strong> Contains factors II, VII, IX, X, proteins C & S.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Aspirin Toxicology -->
+                    <div class="toxicology-card" data-drug="aspirin">
+                        <div class="tox-header">
+                            <h3><i class="fas fa-heartbeat"></i> ASPIRIN (ASA)</h3>
+                            <span class="tox-class">NSAID / Antiplatelet</span>
+                        </div>
+                        <div class="tox-body">
+                            <div class="tox-section">
+                                <h4><i class="fas fa-exclamation-circle"></i> Toxic Effects</h4>
+                                <ul>
+                                    <li><strong>Acute:</strong> Tinnitus, hyperventilation, metabolic acidosis, hyperthermia</li>
+                                    <li><strong>Chronic:</strong> GI bleeding, renal impairment, Reyes syndrome (in children)</li>
+                                    <li><strong>Severe:</strong> Pulmonary edema, seizures, coma, cardiovascular collapse</li>
+                                </ul>
+                            </div>
+                            <div class="tox-section">
+                                <h4><i class="fas fa-flask"></i> Mechanism of Toxicity</h4>
+                                <p>Uncouples oxidative phosphorylation → increased metabolic rate, heat production. Stimulates respiratory center → respiratory alkalosis initially, then metabolic acidosis. Inhibits platelet aggregation irreversibly.</p>
+                            </div>
+                            <div class="tox-section">
+                                <h4><i class="fas fa-stethoscope"></i> Overdose Management</h4>
+                                <ul>
+                                    <li><strong>Activated charcoal:</strong> If within 1-2h of ingestion</li>
+                                    <li><strong>Alkalinization:</strong> Sodium bicarbonate to achieve urine pH 7.5-8.0</li>
+                                    <li><strong>Hemodialysis:</strong> For severe intoxication (level >100 mg/dL, refractory acidosis)</li>
+                                    <li><strong>Supportive:</strong> IV fluids, glucose monitoring, temperature control</li>
+                                </ul>
+                            </div>
+                            <div class="tox-section">
+                                <h4><i class="fas fa-chart-line"></i> Kinetics</h4>
+                                <p><strong>Half-life:</strong> 2-3h (therapeutic), 15-30h (toxic doses due to saturation)</p>
+                                <p><strong>Therapeutic level:</strong> 150-300 mcg/mL</p>
+                                <p><strong>Toxic level:</strong> >300 mcg/mL</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Digoxin Toxicology -->
+                    <div class="toxicology-card" data-drug="digoxin">
+                        <div class="tox-header">
+                            <h3><i class="fas fa-heart"></i> DIGOXIN</h3>
+                            <span class="tox-class">Cardiac Glycoside</span>
+                        </div>
+                        <div class="tox-body">
+                            <div class="tox-section">
+                                <h4><i class="fas fa-exclamation-circle"></i> Toxic Effects</h4>
+                                <ul>
+                                    <li><strong>Cardiac:</strong> Bradycardia, heart block, ventricular tachycardia</li>
+                                    <li><strong>GI:</strong> Nausea, vomiting, abdominal pain, anorexia</li>
+                                    <li><strong>CNS:</strong> Confusion, delirium, visual disturbances (yellow vision)</li>
+                                    <li><strong>Hyperkalemia:</strong> Due to Na+/K+ ATPase inhibition</li>
+                                </ul>
+                            </div>
+                            <div class="tox-section">
+                                <h4><i class="fas fa-flask"></i> Mechanism of Toxicity</h4>
+                                <p>Inhibition of Na+/K+ ATPase → increased intracellular calcium → enhanced cardiac contractility and automaticity. Narrow therapeutic index (0.5-2.0 ng/mL).</p>
+                            </div>
+                            <div class="tox-section">
+                                <h4><i class="fas fa-stethoscope"></i> Overdose Management</h4>
+                                <ul>
+                                    <li><strong>Digoxin-specific Fab fragments (Digibind):</strong> For life-threatening toxicity</li>
+                                    <li><strong>Activated charcoal:</strong> If recent ingestion</li>
+                                    <li><strong>Correct electrolytes:</strong> Treat hyperkalemia (avoid calcium!), hypomagnesemia</li>
+                                    <li><strong>Atropine:</strong> For symptomatic bradycardia</li>
+                                    <li><strong>Temporary pacing:</strong> For advanced heart block</li>
+                                </ul>
+                            </div>
+                            <div class="tox-section">
+                                <h4><i class="fas fa-pills"></i> Antidote</h4>
+                                <p><strong>Digoxin immune Fab (Digibind):</strong> Binds digoxin molecules. Dose based on digoxin level or amount ingested.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Verapamil Toxicology -->
+                    <div class="toxicology-card" data-drug="verapamil">
+                        <div class="tox-header">
+                            <h3><i class="fas fa-heartbeat"></i> VERAPAMIL</h3>
+                            <span class="tox-class">Calcium Channel Blocker</span>
+                        </div>
+                        <div class="tox-body">
+                            <div class="tox-section">
+                                <h4><i class="fas fa-exclamation-circle"></i> Toxic Effects</h4>
+                                <ul>
+                                    <li><strong>Cardiovascular:</strong> Hypotension, bradycardia, heart block, asystole</li>
+                                    <li><strong>Metabolic:</strong> Hyperglycemia, metabolic acidosis</li>
+                                    <li><strong>CNS:</strong> Drowsiness, confusion, coma</li>
+                                    <li><strong>Non-cardiogenic pulmonary edema</strong></li>
+                                </ul>
+                            </div>
+                            <div class="tox-section">
+                                <h4><i class="fas fa-flask"></i> Mechanism of Toxicity</h4>
+                                <p>Blocks L-type calcium channels → decreased calcium influx → reduced myocardial contractility, vasodilation, and slowed cardiac conduction.</p>
+                            </div>
+                            <div class="tox-section">
+                                <h4><i class="fas fa-stethoscope"></i> Overdose Management</h4>
+                                <ul>
+                                    <li><strong>Calcium chloride/gluconate:</strong> 1-3g IV, repeat as needed</li>
+                                    <li><strong>IV fluids:</strong> Normal saline boluses</li>
+                                    <li><strong>Vasopressors:</strong> Norepinephrine, epinephrine for refractory hypotension</li>
+                                    <li><strong>High-dose insulin euglycemia therapy:</strong> Insulin + dextrose</li>
+                                    <li><strong>Lipid emulsion therapy:</strong> For severe, refractory cases</li>
+                                </ul>
+                            </div>
+                            <div class="tox-section">
+                                <h4><i class="fas fa-chart-line"></i> Kinetics</h4>
+                                <p><strong>Half-life:</strong> 2-8h (immediate release), 12h (sustained release)</p>
+                                <p><strong>Protein binding:</strong> 90%</p>
+                                <p><strong>Therapeutic level:</strong> 50-200 ng/mL</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="toxicology-notes">
+                    <h4><i class="fas fa-clipboard-check"></i> Clinical Pearls</h4>
+                    <div class="pearls">
+                        <div class="pearl">
+                            <i class="fas fa-user-md"></i>
+                            <p>Warfarin toxicity may be delayed 12-72h after ingestion due to protein binding</p>
+                        </div>
+                        <div class="pearl">
+                            <i class="fas fa-vial"></i>
+                            <p>Check INR 6h after PCC administration to ensure adequate reversal</p>
+                        </div>
+                        <div class="pearl">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <p>IV vitamin K carries risk of anaphylaxis - administer slowly over 20-30 min</p>
+                        </div>
+                        <div class="pearl">
+                            <i class="fas fa-heart"></i>
+                            <p>Digoxin toxicity is potentiated by hypokalemia, hypercalcemia, and renal impairment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>MedSafe Drug Interaction Checker - Academic Demo Presentation | Data is simulated for demonstration purposes</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
